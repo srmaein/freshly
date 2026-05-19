@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freshly — Premium Grocery Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="logo" aria-label="Freshly home">
+        <span class="logo-icon">🥬</span>
+        <span class="logo-text">Freshly</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Shop</a>
+        <a href="#deals" class="nav-link">Deals</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search fresh produce…"
+          autocomplete="off"
+          aria-label="Search products"
+        />
+        <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-icon" id="orders-btn" aria-label="My Orders" style="display:none">
+          <span class="icon">📋</span>
+          <span class="btn-label">My Orders</span>
+        </button>
+        <button class="btn-icon" id="auth-btn" aria-label="Account">
+          <span class="icon">👤</span>
+          <span class="btn-label" id="auth-label">Sign In</span>
+        </button>
+        <button class="btn-icon cart-btn" id="cart-btn" aria-label="Shopping cart">
+          <span class="icon">🛒</span>
+          <span class="cart-badge" id="cart-badge" aria-label="0 items">0</span>
+        </button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#hero" class="mobile-nav-link">Home</a>
+      <a href="#categories" class="mobile-nav-link">Shop</a>
+      <a href="#deals" class="mobile-nav-link">Deals</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Slider -->
+    <section class="hero" id="hero" aria-label="Featured promotions">
+      <div class="hero-slider" id="hero-slider"></div>
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Slide navigation"></div>
+      <button class="hero-arrow hero-prev" id="hero-prev" aria-label="Previous slide">&#8249;</button>
+      <button class="hero-arrow hero-next" id="hero-next" aria-label="Next slide">&#8250;</button>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="categories-title">Shop by Category</h2>
+          <p class="section-sub">Fresh picks from every aisle</p>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <div class="category-skeleton skeleton"></div>
+          <div class="category-skeleton skeleton"></div>
+          <div class="category-skeleton skeleton"></div>
+          <div class="category-skeleton skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section section-alt" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="featured-title">Fresh Picks</h2>
+          <p class="section-sub">Handpicked for quality and freshness</p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Product filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <div class="product-skeleton skeleton"></div>
+          <div class="product-skeleton skeleton"></div>
+          <div class="product-skeleton skeleton"></div>
+          <div class="product-skeleton skeleton"></div>
+          <div class="product-skeleton skeleton"></div>
+          <div class="product-skeleton skeleton"></div>
+        </div>
+
+        <div class="load-more-wrap">
+          <button class="btn btn-outline" id="load-more-btn">Load More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deals Banner -->
+    <section class="deals-banner" id="deals" aria-labelledby="deals-title">
+      <div class="container deals-inner">
+        <div class="deals-content">
+          <span class="deals-badge">Limited Time</span>
+          <h2 class="deals-title" id="deals-title">Weekend Special</h2>
+          <p class="deals-sub">Get 20% off all organic produce this weekend. Use code <strong>FRESH20</strong> at checkout.</p>
+          <a href="#featured" class="btn btn-white">Shop Deals</a>
+        </div>
+        <div class="deals-visual" aria-hidden="true">
+          <div class="deals-circles">
+            <div class="dc dc-1">🍓</div>
+            <div class="dc dc-2">🥑</div>
+            <div class="dc dc-3">🫐</div>
+            <div class="dc dc-4">🥦</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section trust-section" id="about" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="trust-title">Why Freshly?</h2>
+          <p class="section-sub">We're obsessed with quality and your experience</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card"><div class="trust-icon">🚀</div><h3 class="trust-name">Same-Day Delivery</h3><p class="trust-desc">Order by noon, get it by evening. Fresh to your door.</p></div>
+          <div class="trust-card"><div class="trust-icon">🌿</div><h3 class="trust-name">100% Organic</h3><p class="trust-desc">Certified organic produce sourced from local farms.</p></div>
+          <div class="trust-card"><div class="trust-icon">💎</div><h3 class="trust-name">Premium Quality</h3><p class="trust-desc">Every item hand-selected by our quality team.</p></div>
+          <div class="trust-card"><div class="trust-icon">🔄</div><h3 class="trust-name">Easy Returns</h3><p class="trust-desc">Not happy? Free returns within 24 hours, no questions asked.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🥬</span>
+        <span class="logo-text">Freshly</span>
+        <p class="footer-tagline">Farm to table, just faster.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="year"></span> Freshly Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cart-total-display">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal-overlay" aria-hidden="true">
+    <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+        <button class="modal-tab" id="tab-register" role="tab" aria-selected="false">Register</button>
+      </div>
+      <div class="modal-panel" id="panel-login">
+        <h2 class="modal-title" id="modal-title">Welcome back</h2>
+        <p class="modal-sub">Sign in to track orders and checkout faster</p>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">Sign In</button>
+        </form>
+      </div>
+      <div class="modal-panel hidden" id="panel-register">
+        <h2 class="modal-title">Create account</h2>
+        <p class="modal-sub">Join Freshly for exclusive deals and fast checkout</p>
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input class="form-input" id="reg-name" type="text" placeholder="Jane Smith" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-input" id="reg-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <input class="form-input" id="reg-password" type="password" placeholder="Min 8 characters" autocomplete="new-password" required />
+          </div>
+          <p class="form-error" id="register-error" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="register-submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkout-modal-overlay" aria-hidden="true">
+    <div class="modal modal-wide" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal-close" id="checkout-modal-close" aria-label="Close dialog">✕</button>
+      <h2 class="modal-title" id="checkout-title">Checkout</h2>
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <form id="checkout-form" novalidate>
+            <h3 class="checkout-section-title">Delivery Address</h3>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="co-fname">First Name</label><input class="form-input" id="co-fname" type="text" placeholder="Jane" required /></div>
+              <div class="form-group"><label class="form-label" for="co-lname">Last Name</label><input class="form-input" id="co-lname" type="text" placeholder="Smith" required /></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="co-address">Street Address</label><input class="form-input" id="co-address" type="text" placeholder="123 Main St" required /></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="co-city">City</label><input class="form-input" id="co-city" type="text" placeholder="New York" required /></div>
+              <div class="form-group"><label class="form-label" for="co-zip">ZIP Code</label><input class="form-input" id="co-zip" type="text" placeholder="10001" required /></div>
+            </div>
+            <h3 class="checkout-section-title">Payment (Demo)</h3>
+            <div class="form-group"><label class="form-label" for="co-card">Card Number</label><input class="form-input" id="co-card" type="text" placeholder="4242 4242 4242 4242" maxlength="19" /></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="co-exp">Expiry</label><input class="form-input" id="co-exp" type="text" placeholder="MM/YY" maxlength="5" /></div>
+              <div class="form-group"><label class="form-label" for="co-cvv">CVV</label><input class="form-input" id="co-cvv" type="text" placeholder="123" maxlength="4" /></div>
+            </div>
+            <p class="form-error" id="checkout-error" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit" id="place-order-btn">Place Order</button>
+          </form>
+        </div>
+        <div class="checkout-summary-col">
+          <h3 class="checkout-section-title">Order Summary</h3>
+          <div id="checkout-items" class="checkout-items"></div>
+          <div class="checkout-total-rows">
+            <div class="checkout-row"><span>Subtotal</span><span id="co-subtotal">$0.00</span></div>
+            <div class="checkout-row"><span>Delivery</span><span class="text-green">Free</span></div>
+            <div class="checkout-row checkout-row-total"><span>Total</span><span id="co-total">$0.00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-overlay" id="success-modal-overlay" aria-hidden="true">
+    <div class="modal modal-sm" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <div class="success-icon">✅</div>
+      <h2 class="modal-title" id="success-title">Order Placed!</h2>
+      <p class="modal-sub" id="success-msg">Your order has been placed successfully.</p>
+      <button class="btn btn-primary" id="success-close">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-overlay" aria-hidden="true">
+    <div class="modal modal-wide" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="modal-close" id="qv-close" aria-label="Close">✕</button>
+      <div class="qv-layout">
+        <div class="qv-img-col">
+          <div class="qv-img-wrap">
+            <span class="qv-emoji" id="qv-emoji" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="qv-info-col">
+          <span class="qv-badge" id="qv-badge"></span>
+          <h2 class="qv-title" id="qv-title"></h2>
+          <p class="qv-desc" id="qv-desc"></p>
+          <div class="qv-price-row">
+            <span class="qv-price" id="qv-price"></span>
+            <span class="qv-unit" id="qv-unit"></span>
+          </div>
+          <div class="qv-qty-row">
+            <button class="qty-btn" id="qv-minus" aria-label="Decrease">−</button>
+            <span class="qty-display" id="qv-qty">1</span>
+            <button class="qty-btn" id="qv-plus" aria-label="Increase">+</button>
+          </div>
+          <button class="btn btn-primary btn-block" id="qv-add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div class="modal-overlay" id="orders-modal-overlay" aria-hidden="true">
+    <div class="modal modal-wide" id="orders-modal" role="dialog" aria-modal="true" aria-labelledby="orders-title">
+      <button class="modal-close" id="orders-modal-close" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="orders-title">My Orders</h2>
+      <p class="modal-sub">All your orders stored in database</p>
+      <div id="orders-list" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
